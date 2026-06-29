@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Resumen Matemática — Guía Completa de Examen</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$']], displayMath: [['$$','$$']], tags: 'none' },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] }
+};
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/3.2.2/es5/tex-chtml.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --navy:    #0D2137;
+    --blue:    #1A56DB;
+    --sky:     #3B82F6;
+    --mint:    #059669;
+    --amber:   #D97706;
+    --violet:  #7C3AED;
+    --rose:    #DC2626;
+    --bg:      #F4F7FF;
+    --card:    #FFFFFF;
+    --border:  #DDE5F5;
+    --text:    #1C2B3A;
+    --muted:   #5A6E82;
+    --tag-fs:  0.72rem;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'IBM Plex Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+    font-size: 15px;
+  }
+  nav {
+    background: var(--navy);
+    color: #fff;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    min-height: 56px;
+    gap: 1rem;
+  }
+  nav .brand { font-size: 1rem; font-weight: 700; letter-spacing: 0.04em; white-space: nowrap; }
+  nav .brand span { color: #60A5FA; }
+  nav .toc-toggle {
+    background: rgba(255,255,255,0.12);
+    border: none;
+    color: #fff;
+    padding: 0.35rem 0.9rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-family: inherit;
+    font-size: 0.82rem;
+    white-space: nowrap;
+  }
+  nav .toc-toggle:hover { background: rgba(255,255,255,0.22); }
+  .layout { display: flex; gap: 0; }
+  .sidebar {
+    width: 270px;
+    min-width: 270px;
+    background: var(--navy);
+    min-height: calc(100vh - 56px);
+    position: sticky;
+    top: 56px;
+    height: calc(100vh - 56px);
+    overflow-y: auto;
+    padding: 1.2rem 0;
+    transition: width 0.25s, min-width 0.25s;
+  }
+  .sidebar.collapsed { width: 0; min-width: 0; overflow: hidden; }
+  .sidebar a {
+    display: block;
+    color: #94B4D8;
+    text-decoration: none;
+    padding: 0.38rem 1.2rem;
+    font-size: 0.8rem;
+    border-left: 3px solid transparent;
+    transition: all 0.15s;
+  }
+  .sidebar a:hover { color: #fff; border-left-color: var(--sky); background: rgba(255,255,255,0.06); }
+  .sidebar .toc-section { color: #60A5FA; font-size: 0.7rem; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; padding: 0.9rem 1.2rem 0.3rem; }
+  main { flex: 1; padding: 2rem 2.5rem 4rem; max-width: 900px; }
+  .hero {
+    background: linear-gradient(135deg, var(--navy) 0%, #1E3F6E 100%);
+    border-radius: 16px;
+    padding: 2.5rem 2.8rem;
+    margin-bottom: 2.5rem;
+    color: #fff;
+  }
+  .hero h1 { font-size: 1.9rem; font-weight: 700; line-height: 1.2; margin-bottom: 0.6rem; }
+  .hero h1 span { color: #60A5FA; }
+  .hero p { color: #94B4D8; font-size: 0.9rem; margin-bottom: 1.2rem; }
+  .badge-row { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .badge {
+    background: rgba(255,255,255,0.12);
+    color: #C7DEFF;
+    font-size: 0.72rem;
+    font-weight: 500;
+    padding: 0.25rem 0.7rem;
+    border-radius: 20px;
+    border: 1px solid rgba(255,255,255,0.18);
+  }
+  .section-card {
+    background: var(--card);
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    margin-bottom: 2rem;
+    overflow: hidden;
+    box-shadow: 0 2px 8px rgba(13,33,55,0.06);
+  }
+  .section-header {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding: 1.1rem 1.6rem;
+    border-bottom: 1px solid var(--border);
+  }
+  .section-num {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 500;
+    color: #fff;
+    background: var(--navy);
+    border-radius: 8px;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .section-title { font-size: 1.1rem; font-weight: 700; color: var(--navy); }
+  .section-sub { font-size: 0.78rem; color: var(--muted); margin-top: 0.1rem; }
+  .section-body { padding: 1.4rem 1.6rem; }
+  .s1 .section-num { background: #1A56DB; }
+  .s2 .section-num { background: #059669; }
+  .s3 .section-num { background: #D97706; }
+  .s4 .section-num { background: #7C3AED; }
+  .s5 .section-num { background: #DC2626; }
+  .s6 .section-num { background: #0891B2; }
+  .s7 .section-num { background: #65A30D; }
+  .s8 .section-num { background: #9333EA; }
+  .s9 .section-num { background: #EA580C; }
+  .s10 .section-num { background: #0D9488; }
+  .box { border-radius: 10px; padding: 1rem 1.2rem; margin: 1rem 0; }
+  .box-theory { background: #EFF6FF; border-left: 4px solid var(--blue); }
+  .box-example { background: #F0FDF4; border-left: 4px solid var(--mint); }
+  .box-step { background: #FFFBEB; border-left: 4px solid var(--amber); }
+  .box-problem { background: #FDF4FF; border-left: 4px solid var(--violet); }
+  .box-warning { background: #FEF2F2; border-left: 4px solid var(--rose); }
+  .box-formula { background: #F8FAFF; border: 2px solid var(--border); border-radius: 10px; padding: 1rem 1.4rem; margin: 1rem 0; text-align: center; }
+  .box-tag { font-size: var(--tag-fs); font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; margin-bottom: 0.5rem; display: block; }
+  .tag-theory { color: var(--blue); }
+  .tag-example { color: var(--mint); }
+  .tag-step { color: var(--amber); }
+  .tag-problem { color: var(--violet); }
+  .tag-warning { color: var(--rose); }
+  h2 { font-size: 1rem; font-weight: 700; color: var(--navy); margin: 1.4rem 0 0.5rem; }
+  h3 { font-size: 0.88rem; font-weight: 600; color: var(--muted); margin: 1rem 0 0.4rem; text-transform: uppercase; letter-spacing: 0.05em; }
+  p { margin-bottom: 0.6rem; }
+  ul, ol { padding-left: 1.4rem; margin-bottom: 0.6rem; }
+  li { margin-bottom: 0.25rem; }
+  strong { font-weight: 600; color: var(--navy); }
+  .steps { list-style: none; padding: 0; counter-reset: step; }
+  .steps li { counter-increment: step; display: flex; gap: 0.8rem; margin-bottom: 0.6rem; align-items: flex-start; }
+  .steps li::before { content: counter(step); background: var(--amber); color: #fff; font-size: 0.72rem; font-weight: 700; width: 22px; height: 22px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 0.15rem; }
+  table { width: 100%; border-collapse: collapse; margin: 0.8rem 0; font-size: 0.88rem; }
+  th { background: var(--navy); color: #fff; padding: 0.5rem 0.8rem; text-align: left; font-weight: 500; }
+  td { padding: 0.45rem 0.8rem; border-bottom: 1px solid var(--border); }
+  tr:nth-child(even) td { background: var(--bg); }
+  .prop-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem 1.5rem; margin: 0.5rem 0; font-size: 0.9rem; }
+  .sep { border: none; border-top: 1px solid var(--border); margin: 1.2rem 0; }
+  .math-center { text-align: center; margin: 0.8rem 0; overflow-x: auto; }
+  @media(max-width: 768px) { .sidebar { display: none; } main { padding: 1.2rem; } .hero { padding: 1.5rem; } .hero h1 { font-size: 1.4rem; } .prop-grid { grid-template-columns: 1fr; } }
+  .sidebar::-webkit-scrollbar { width: 4px; }
+  .sidebar::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 4px; }
+</style>
+</head>
+<body>
+<nav>
+  <div class="brand">📐 <span>Matemática</span> — Guía de Examen</div>
+  <button class="toc-toggle" onclick="document.querySelector('.sidebar').classList.toggle('collapsed')">☰ Índice</button>
+</nav>
+<div class="layout">
+<aside class="sidebar">
+  <div class="toc-section">Álgebra</div>
+  <a href="#s1">1. Álgebra elemental</a>
+  <a href="#s2">2. Ec. 1° y 2° grado</a>
+  <a href="#s3">3. Desigualdades</a>
+  <a href="#s4">4. Ec. Exp. y Log.</a>
+  <div class="toc-section">Álgebra lineal</div>
+  <a href="#s5">5. Sistemas lineales</a>
+  <a href="#s6">6. Matrices</a>
+  <div class="toc-section">Funciones</div>
+  <a href="#s7">7. Tipos de funciones</a>
+  <div class="toc-section">Cálculo</div>
+  <a href="#s8">8. Límites (teórico)</a>
+  <a href="#s9">9. Derivadas</a>
+  <a href="#s10">10. Integrales</a>
+</aside>
+<main>
+<div class="hero">
+  <h1>Resumen <span>Matemática</span><br>Guía Completa de Examen</h1>
+  <p>Teoría + Paso a paso + Ejemplos resueltos · Todos los temas evaluables</p>
+  <div class="badge-row">
+    <span class="badge">Álgebra</span><span class="badge">Ecuaciones</span><span class="badge">Desigualdades</span>
+    <span class="badge">Exp. y Log.</span><span class="badge">Sistemas</span><span class="badge">Matrices</span>
+    <span class="badge">Funciones</span><span class="badge">Límites</span><span class="badge">Derivadas</span><span class="badge">Integrales</span>
+  </div>
+</div>
+
+<div id="s1" class="section-card s1">
+  <div class="section-header"><div class="section-num">01</div><div><div class="section-title">Álgebra Elemental</div><div class="section-sub">Propiedades, potencias, radicales, productos notables, factorización</div></div></div>
+  <div class="section-body">
+    <h2>Propiedades de los números reales</h2>
+    <div class="box box-theory"><span class="box-tag tag-theory">Teoría</span><div class="prop-grid"><div><strong>Conmutativa:</strong> $a+b = b+a$ · $ab = ba$</div><div><strong>Asociativa:</strong> $(a+b)+c = a+(b+c)$</div><div><strong>Distributiva:</strong> $a(b+c) = ab+ac$</div><div><strong>Neutro suma:</strong> $a + 0 = a$</div><div><strong>Neutro producto:</strong> $a \cdot 1 = a$</div><div><strong>Inverso aditivo:</strong> $a + (-a) = 0$</div></div></div>
+    <h2>Leyes de potencias</h2>
+    <div class="box box-theory"><span class="box-tag tag-theory">Teoría</span><div class="prop-grid"><div>$a^m \cdot a^n = a^{m+n}$</div><div>$\dfrac{a^m}{a^n} = a^{m-n}$</div><div>$(a^m)^n = a^{mn}$</div><div>$(ab)^n = a^n b^n$</div><div>$a^0 = 1 \quad (a \neq 0)$</div><div>$a^{-n} = \dfrac{1}{a^n}$</div><div>$a^{1/n} = \sqrt[n]{a}$</div><div>$a^{m/n} = \sqrt[n]{a^m}$</div></div></div>
+    <h2>Productos notables</h2>
+    <div class="box box-theory"><span class="box-tag tag-theory">Memorizar</span><div class="prop-grid"><div>$(a+b)^2 = a^2 + 2ab + b^2$</div><div>$(a-b)^2 = a^2 - 2ab + b^2$</div><div>$(a+b)(a-b) = a^2 - b^2$</div><div>$(a+b)^3 = a^3 + 3a^2b + 3ab^2 + b^3$</div><div>$a^3+b^3 = (a+b)(a^2-ab+b^2)$</div><div>$a^3-b^3 = (a-b)(a^2+ab+b^2)$</div></div></div>
+    <h2>Factorización</h2>
+    <div class="box box-theory"><span class="box-tag tag-theory">Técnicas</span><ul><li><strong>Factor común:</strong> $ab + ac = a(b+c)$</li><li><strong>Trinomio cuadrado perfecto:</strong> $a^2 \pm 2ab + b^2 = (a \pm b)^2$</li><li><strong>Diferencia de cuadrados:</strong> $a^2 - b^2 = (a+b)(a-b)$</li><li><strong>Trinomio general:</strong> buscar $r,s$ tal que $r+s=b$ y $r\cdot s=c$</li></ul></div>
+    <div class="box box-example"><span class="box-tag tag-example">Ejemplo 1 — Producto notable</span><p>$(3x-2)^2 = (3x)^2 - 2(3x)(2) + 4 = 9x^2-12x+4$</p></div>
+    <div class="box box-example"><span class="box-tag tag-example">Ejemplo 2 — Factorización</span><p>$x^2-5x+6$: busco $r+s=-5$, $rs=6$ → $r=-2$, $s=-3$</p><div class="math-center">$$x^2-5x+6=(x-2)(x-3)$$</div></div>
+  </div>
+</div>
+
+<div id="s2" class="section-card s2">
+  <div class="section-header"><div class="section-num">02</div><div><div class="section-title">Ecuaciones de 1° y 2° Grado</div><div class="section-sub">Fórmula general, discriminante, Vieta</div></div></div>
+  <div class="section-body">
+    <h2>Ecuación de 1° grado</h2>
+    <div class="box box-theory"><span class="box-tag tag-theory">Teoría</span><p>Forma: $ax+b=0$ → solución: $x=-b/a$</p></div>
+    <div class="box box-step"><span class="box-tag tag-step">Paso a paso</span><ol class="steps"><li>Eliminar paréntesis</li><li>Pasar términos con $x$ al lado izquierdo</li><li>Pasar términos independientes al lado derecho</li><li>Dividir por el coeficiente de $x$</li><li>Verificar</li></ol></div>
+    <div class="box box-example"><span class="box-tag tag-example">Ejemplo</span><p>$3(x-2)-4=2x+1$ → $3x-10=2x+1$ → $x=11$ ✓</p></div>
+    <hr class="sep">
+    <h2>Ecuación de 2° grado</h2>
+    <div class="box box-formula"><strong>Fórmula resolvente</strong>$$x_{1,2}=\frac{-b\pm\sqrt{b^2-4ac}}{2a}$$</div>
+    <div class="box box-theory"><span class="box-tag tag-theory">Discriminante $\Delta=b^2-4ac$</span><table><tr><th>Condición</th><th>Raíces</th></tr><tr><td>$\Delta>0$</td><td>Dos reales distintas</td></tr><tr><td>$\Delta=0$</td><td>Una real doble: $x=-b/2a$</td></tr><tr><td>$\Delta<0$</td><td>No hay raíces reales</td></tr></table></div>
+    <div class="box box-theory"><span class="box-tag tag-theory">Relaciones de Vieta</span><div class="prop-grid"><div>$x_1+x_2=-b/a$</div><div>$x_1\cdot x_2=c/a$</div></div></div>
+    <div class="box box-example"><span class="box-tag tag-example">Ejemplo — $\Delta>0$</span><p>$2x^2-7x+3=0$, $\Delta=49-24=25$, $x=(7\pm5)/4$</p><div class="math-center">$$x_1=3,\quad x_2=1/2$$</div></div>
+    <div class="box box-problem"><span class="box-tag tag-problem">Problema</span><p>Dos números consecutivos cuyo producto es 72: $n(n+1)=72 \Rightarrow n^2+n-72=0$, $\Delta=289=17^2$, $n=8$ → números <strong>8 y 9</strong>.</p></div>
+  </div>
+</div>
+
+<div id="s3" class="section-card s3">
+  <div class="section-header"><div class="section-num">03</div><div><div class="section-title">Desigualdades de 1° y 2° Grado</div><div class="section-sub">Propiedades, intervalos, parábola</div></div></div>
+  <div class="section-body">
+    <div class="box box-theory"><span class="box-tag tag-theory">Regla clave</span><ul><li>Sumar/restar: se mantiene el sentido</li><li>Multiplicar/dividir por positivo: se mantiene</li><li>Multiplicar/dividir por <strong>negativo: SE INVIERTE</strong> ⚠️</li></ul></div>
+    <div class="box box-theory"><span class="box-tag tag-theory">Notación de intervalos</span><table><tr><th>Desigualdad</th><th>Intervalo</th></tr><tr><td>$x>a$</td><td>$(a,+\infty)$</td></tr><tr><td>$x\geq a$</td><td>$[a,+\infty)$</td></tr><tr><td>$x<a$</td><td>$(-\infty,a)$</td></tr><tr><td>$a<x<b$</td><td>$(a,b)$</td></tr></table></div>
+    <div class="box box-example"><span class="box-tag tag-example">Ejemplo 1° grado</span><p>$-3x+7\geq1$ → $-3x\geq-6$ → dividir por $-3$ (invertir) → $x\leq2$ → solución: $(-\infty,2]$</p></div>
+    <hr class="sep">
+    <h2>Desigualdad de 2° grado</h2>
+    <div class="box box-theory"><span class="box-tag tag-theory">Regla rápida para $a>0$</span><table><tr><th>Desigualdad</th><th>Solución</th></tr><tr><td>$ax^2+bx+c>0$</td><td>$x<x_1$ o $x>x_2$ (exterior)</td></tr><tr><td>$ax^2+bx+c<0$</td><td>$x_1<x<x_2$ (interior)</td></tr></table></div>
+    <div class="box box-example"><span class="box-tag tag-example">Ejemplo</span><p>$x^2-x-6\leq0$ → raíces $(x-3)(x+2)=0$ → $x_1=-2,x_2=3$ → solución: $[-2,3]$</p></div>
+  </div>
+</div>
+
+<div id="s4" class="section-card s4">
+  <div class="section-header"><div class="section-num">04</div><div><div class="section-title">Ecuaciones Exponenciales y Logarítmicas</div><div class="section-sub">Propiedades de logaritmos, métodos, verificación</div></div></div>
+  <div class="section-body">
+    <div class="box box-theory"><span class="box-tag tag-theory">Propiedades de logaritmos</span><div class="prop-grid"><div>$\log_a(MN)=\log_a M+\log_a N$</div><div>$\log_a(M/N)=\log_a M-\log_a N$</div><div>$\log_a(M^n)=n\cdot\log_a M$</div><div>$\log_a a=1$; $\;\log_a 1=0$</div><div>$\log_a b=\ln b/\ln a$ (cambio base)</div><div>$a^{\log_a x}=x$</div></div></div>
+    <div class="box box-formula"><strong>Relación fundamental:</strong> $\quad y=\log_a x \iff a^y=x$</div>
+    <div class="box box-step"><span class="box-tag tag-step">Estrategias — Ecuaciones exponenciales</span><ol class="steps"><li><strong>Misma base:</strong> $a^{f(x)}=a^{g(x)} \Rightarrow f(x)=g(x)$</li><li><strong>Diferente base:</strong> aplicar $\ln$ a ambos lados</li><li><strong>Sustitución:</strong> $t=a^x$ para reducir a polinómica</li></ol></div>
+    <div class="box box-example"><span class="box-tag tag-example">Ej. 1 — Misma base</span><p>$8^{x-1}=32$ → $2^{3(x-1)}=2^5$ → $3x-3=5$ → $x=8/3$</p></div>
+    <div class="box box-example"><span class="box-tag tag-example">Ej. 2 — Sustitución</span><p>$4^x-5\cdot2^x+4=0$: sea $t=2^x$ → $t^2-5t+4=0$ → $t=1$ o $t=4$ → $x=0$ o $x=2$</p></div>
+    <div class="box box-step"><span class="box-tag tag-step">Estrategias — Ecuaciones logarítmicas</span><ol class="steps"><li>Combinar en un solo logaritmo con propiedades</li><li>$\log_a f(x)=k \Rightarrow f(x)=a^k$</li><li>Verificar que los argumentos sean positivos</li></ol></div>
+    <div class="box box-example"><span class="box-tag tag-example">Ej. 3 — Logarítmica</span><p>$\log_2 x+\log_2(x-2)=3$ → $\log_2[x(x-2)]=3$ → $x(x-2)=8$ → $x^2-2x-8=0$ → $x=4$ ✓ (x=-2 rechazada)</p></div>
+    <div class="box box-warning"><span class="box-tag tag-warning">Verificar siempre</span><p>Los argumentos de todos los logaritmos deben ser estrictamente positivos.</p></div>
+  </div>
+</div>
+
+<div id="s5" class="section-card s5">
+  <div class="section-header"><div class="section-num">05</div><div><div class="section-title">Sistemas de Ecuaciones Lineales</div><div class="section-sub">Sustitución, eliminación, Cramer, Gauss-Jordan</div></div></div>
+  <div class="section-body">
+    <div class="box box-theory"><span class="box-tag tag-theory">Clasificación</span><table><tr><th>Tipo</th><th>Condición</th><th>Solución</th></tr><tr><td>Compatible determinado</td><td>$\text{rg}(A)=\text{rg}(A|B)=n$</td><td>Única</td></tr><tr><td>Compatible indeterminado</td><td>$\text{rg}(A)=\text{rg}(A|B)<n$</td><td>Infinitas</td></tr><tr><td>Incompatible</td><td>$\text{rg}(A)\neq\text{rg}(A|B)$</td><td>Ninguna</td></tr></table></div>
+    <h2>Sustitución</h2>
+    <div class="box box-example"><span class="box-tag tag-example">Ejemplo</span><p>$x+2y=7$, $3x-y=7$: de la 1°: $x=7-2y$; en la 2°: $3(7-2y)-y=7$ → $y=2$, $x=3$</p></div>
+    <h2>Regla de Cramer</h2>
+    <div class="box box-theory"><span class="box-tag tag-theory">Teoría</span><p>$x_i=\det(A_i)/\det(A)$ donde $A_i$ tiene la col. $i$ reemplazada por $B$.</p></div>
+    <div class="box box-example"><span class="box-tag tag-example">Ejemplo Cramer: $2x+y=5$, $x-3y=-1$</span>$$\det(A)=2(-3)-1(1)=-7 \quad x=\frac{\det\begin{pmatrix}5&1\\-1&-3\end{pmatrix}}{-7}=\frac{-14}{-7}=2 \quad y=\frac{\det\begin{pmatrix}2&5\\1&-1\end{pmatrix}}{-7}=\frac{-7}{-7}=1$$</div>
+    <h2>Gauss-Jordan</h2>
+    <div class="box box-step"><span class="box-tag tag-step">Paso a paso</span><ol class="steps"><li>Escribir matriz ampliada $[A|B]$</li><li>Operaciones de fila para forma escalonada reducida</li><li>Leer solución directamente</li></ol></div>
+    <div class="box box-example"><span class="box-tag tag-example">Ejemplo</span>$$\left[\begin{array}{cc|c}2&1&5\\1&-3&-1\end{array}\right]\to\left[\begin{array}{cc|c}1&0&2\\0&1&1\end{array}\right]\quad x=2,\;y=1$$</div>
+  </div>
+</div>
+
+<div id="s6" class="section-card s6">
+  <div class="section-header"><div class="section-num">06</div><div><div class="section-title">Matrices</div><div class="section-sub">Operaciones, determinante, inversa, propiedades</div></div></div>
+  <div class="section-body">
+    <div class="box box-theory"><span class="box-tag tag-theory">Operaciones</span><ul><li><strong>Suma:</strong> $(A+B)_{ij}=a_{ij}+b_{ij}$ — misma dimensión</li><li><strong>Producto:</strong> $(AB)_{ij}=\sum_k a_{ik}b_{kj}$ — $A_{m\times n}$, $B_{n\times p}$</li><li><strong>Transpuesta:</strong> $(A^T)_{ij}=a_{ji}$</li></ul></div>
+    <div class="box box-warning"><span class="box-tag tag-warning">¡La multiplicación NO es conmutativa! $AB\neq BA$ en general.</span></div>
+    <div class="box box-formula"><strong>Determinante 2×2:</strong> $\det\begin{pmatrix}a&b\\c&d\end{pmatrix}=ad-bc$</div>
+    <div class="box box-formula"><strong>Determinante 3×3 — Sarrus:</strong>$$\det\begin{pmatrix}a&b&c\\d&e&f\\g&h&i\end{pmatrix}=aei+bfg+cdh-ceg-afh-bdi$$</div>
+    <div class="box box-example"><span class="box-tag tag-example">Ejemplo det 3×3</span>$$A=\begin{pmatrix}1&2&3\\0&4&5\\1&0&6\end{pmatrix}\quad\det(A)=24+10+0-12-0-0=\boxed{22}$$</div>
+    <div class="box box-formula"><strong>Inversa 2×2:</strong> $A^{-1}=\dfrac{1}{\det A}\begin{pmatrix}d&-b\\-c&a\end{pmatrix}$</div>
+    <div class="box box-theory"><span class="box-tag tag-theory">Propiedades</span><div class="prop-grid"><div>$(AB)^{-1}=B^{-1}A^{-1}$</div><div>$\det(AB)=\det A\cdot\det B$</div><div>$\det(A^T)=\det A$</div><div>$\det(A^{-1})=1/\det A$</div></div></div>
+  </div>
+</div>
+
+<div id="s7" class="section-card s7">
+  <div class="section-header"><div class="section-num">07</div><div><div class="section-title">Funciones</div><div class="section-sub">Lineal, cuadrática, exponencial, logarítmica</div></div></div>
+  <div class="section-body">
+    <h2>Función lineal: $f(x)=mx+b$</h2>
+    <div class="box box-theory"><span class="box-tag tag-theory">Teoría</span><ul><li>$m$: pendiente; $b$: ordenada al origen</li><li>$m>0$: creciente | $m<0$: decreciente</li><li>$m=\dfrac{y_2-y_1}{x_2-x_1}$</li></ul></div>
+    <h2>Función cuadrática: $f(x)=ax^2+bx+c$</h2>
+    <div class="box box-theory"><span class="box-tag tag-theory">Teoría</span><ul><li>Vértice: $V=\left(-\dfrac{b}{2a},\;f\!\left(-\dfrac{b}{2a}\right)\right)$</li><li>$a>0$: abre ↑ (mínimo) | $a<0$: abre ↓ (máximo)</li></ul></div>
+    <div class="box box-example"><span class="box-tag tag-example">Ejemplo</span><p>$f(x)=2x^2-8x+5$: $x_V=2$, $f(2)=-3$ → $V=(2,-3)$ mínimo. Forma canónica: $2(x-2)^2-3$</p></div>
+    <h2>Función exponencial: $f(x)=a^x$</h2>
+    <div class="box box-theory"><span class="box-tag tag-theory">Teoría</span><table><tr><th></th><th>$a>1$</th><th>$0<a<1$</th></tr><tr><td>Comportamiento</td><td>Creciente</td><td>Decreciente</td></tr><tr><td>Dominio/Imagen</td><td colspan="2">$\mathbb{R}$ / $(0,+\infty)$</td></tr><tr><td>Pasa por</td><td colspan="2">$(0,1)$</td></tr><tr><td>Asíntota</td><td colspan="2">$y=0$</td></tr></table></div>
+    <h2>Función logarítmica: $f(x)=\log_a x$</h2>
+    <div class="box box-theory"><span class="box-tag tag-theory">Teoría</span><table><tr><th></th><th>$a>1$</th><th>$0<a<1$</th></tr><tr><td>Comportamiento</td><td>Creciente</td><td>Decreciente</td></tr><tr><td>Dominio/Imagen</td><td colspan="2">$(0,+\infty)$ / $\mathbb{R}$</td></tr><tr><td>Pasa por</td><td colspan="2">$(1,0)$</td></tr><tr><td>Asíntota</td><td colspan="2">$x=0$</td></tr></table></div>
+  </div>
+</div>
+
+<div id="s8" class="section-card s8">
+  <div class="section-header"><div class="section-num">08</div><div><div class="section-title">Límites — Teoría Completa</div><div class="section-sub">Definición, propiedades, límites notables, continuidad</div></div></div>
+  <div class="section-body">
+    <div class="box box-theory"><span class="box-tag tag-theory">Definición intuitiva</span><p>$\lim_{x\to a}f(x)=L$: cuando $x$ se acerca a $a$ (sin ser igual), $f(x)$ se acerca a $L$. El límite no depende del valor de $f$ en $a$.</p></div>
+    <div class="box box-formula"><strong>Definición épsilon-delta:</strong>$$\lim_{x\to a}f(x)=L\iff\forall\varepsilon>0\;\exists\delta>0:0<|x-a|<\delta\Rightarrow|f(x)-L|<\varepsilon$$</div>
+    <div class="box box-theory"><span class="box-tag tag-theory">Límites laterales</span><p>El límite existe $\iff$ $\lim_{x\to a^-}f(x)=\lim_{x\to a^+}f(x)$</p></div>
+    <div class="box box-theory"><span class="box-tag tag-theory">Propiedades (si $\lim f=L$, $\lim g=M$)</span><div class="prop-grid"><div>$\lim[f\pm g]=L\pm M$</div><div>$\lim[fg]=LM$</div><div>$\lim[f/g]=L/M\;(M\neq0)$</div><div>$\lim[c\cdot f]=cL$</div></div></div>
+    <div class="box box-theory"><span class="box-tag tag-theory">Límites notables — memorizar</span><div class="prop-grid"><div>$\lim_{x\to0}\dfrac{\sin x}{x}=1$</div><div>$\lim_{x\to\infty}\left(1+\dfrac{1}{x}\right)^x=e$</div><div>$\lim_{x\to0}\dfrac{e^x-1}{x}=1$</div><div>$\lim_{x\to0}\dfrac{\ln(1+x)}{x}=1$</div></div></div>
+    <div class="box box-theory"><span class="box-tag tag-theory">Cociente de polinomios ($p$=grado num., $q$=grado den.)</span><ul><li>$p<q$: límite $=0$</li><li>$p=q$: cociente de coeficientes líderes</li><li>$p>q$: límite $=\pm\infty$</li></ul></div>
+    <div class="box box-theory"><span class="box-tag tag-theory">Indeterminaciones</span><table><tr><th>Forma</th><th>Estrategia</th></tr><tr><td>$0/0$</td><td>Factorizar, racionalizar, L'Hôpital</td></tr><tr><td>$\infty/\infty$</td><td>Dividir por término dominante, L'Hôpital</td></tr><tr><td>$0\cdot\infty$</td><td>Reescribir como cociente</td></tr><tr><td>$1^\infty,0^0,\infty^0$</td><td>Usar $e^{\ln(\cdots)}$</td></tr></table></div>
+    <div class="box box-example"><span class="box-tag tag-example">Ejemplo $0/0$</span>$$\lim_{x\to2}\frac{x^2-4}{x-2}=\lim_{x\to2}(x+2)=4$$</div>
+    <div class="box box-example"><span class="box-tag tag-example">Ejemplo $\infty/\infty$</span>$$\lim_{x\to\infty}\frac{3x^2+x}{5x^2-7}=\frac{3}{5}$$</div>
+    <h2>Continuidad</h2>
+    <div class="box box-theory"><span class="box-tag tag-theory">$f$ continua en $x=a$ si y solo si:</span><ol><li>$f(a)$ está definida</li><li>$\lim_{x\to a}f(x)$ existe</li><li>$\lim_{x\to a}f(x)=f(a)$</li></ol><p style="margin-top:0.6rem"><strong>Teorema de Bolzano:</strong> Si $f$ continua en $[a,b]$ y $f(a)\cdot f(b)<0$, entonces $\exists c\in(a,b):f(c)=0$</p></div>
+  </div>
+</div>
+
+<div id="s9" class="section-card s9">
+  <div class="section-header"><div class="section-num">09</div><div><div class="section-title">Derivadas</div><div class="section-sub">Definición, reglas, cadena, aplicaciones</div></div></div>
+  <div class="section-body">
+    <div class="box box-formula"><strong>Definición:</strong>$$f'(x)=\lim_{h\to0}\frac{f(x+h)-f(x)}{h}$$</div>
+    <div class="box box-theory"><span class="box-tag tag-theory">Interpretaciones</span><ul><li><strong>Geométrica:</strong> pendiente de la recta tangente</li><li><strong>Física:</strong> velocidad instantánea</li></ul></div>
+    <div class="box box-example"><span class="box-tag tag-example">Por definición: $f(x)=x^2$</span>$$f'(x)=\lim_{h\to0}\frac{(x+h)^2-x^2}{h}=\lim_{h\to0}(2x+h)=2x$$</div>
+    <div class="box box-theory"><span class="box-tag tag-theory">Tabla de derivadas</span><table><tr><th>$f(x)$</th><th>$f'(x)$</th></tr><tr><td>$c$</td><td>$0$</td></tr><tr><td>$x^n$</td><td>$nx^{n-1}$</td></tr><tr><td>$e^x$</td><td>$e^x$</td></tr><tr><td>$a^x$</td><td>$a^x\ln a$</td></tr><tr><td>$\ln x$</td><td>$1/x$</td></tr><tr><td>$\sin x$</td><td>$\cos x$</td></tr><tr><td>$\cos x$</td><td>$-\sin x$</td></tr><tr><td>$\sqrt{x}$</td><td>$1/(2\sqrt{x})$</td></tr></table></div>
+    <div class="box box-theory"><span class="box-tag tag-theory">Reglas</span><div class="prop-grid"><div>$(f\pm g)'=f'\pm g'$</div><div>$(fg)'=f'g+fg'$</div><div>$(f/g)'=(f'g-fg')/g^2$</div><div><strong>Cadena:</strong> $[f(g(x))]'=f'(g(x))\cdot g'(x)$</div></div></div>
+    <div class="box box-example"><span class="box-tag tag-example">Ejemplos</span><p><strong>Cadena:</strong> $(3x^2+1)^5$: $'=5(3x^2+1)^4\cdot6x=30x(3x^2+1)^4$</p><p><strong>Producto:</strong> $x^2e^x$: $'=2xe^x+x^2e^x=xe^x(x+2)$</p><p><strong>Log:</strong> $\ln(x^2+3)$: $'=2x/(x^2+3)$</p></div>
+    <div class="box box-theory"><span class="box-tag tag-theory">Análisis con derivada</span><table><tr><th>Condición</th><th>Conclusión</th></tr><tr><td>$f'(x)>0$</td><td>Creciente</td></tr><tr><td>$f'(x)<0$</td><td>Decreciente</td></tr><tr><td>$f'(x_0)=0$ y $f''(x_0)>0$</td><td>Mínimo local</td></tr><tr><td>$f'(x_0)=0$ y $f''(x_0)<0$</td><td>Máximo local</td></tr><tr><td>$f''(x)>0$</td><td>Cóncava arriba</td></tr><tr><td>$f''(x)<0$</td><td>Cóncava abajo</td></tr></table></div>
+    <div class="box box-example"><span class="box-tag tag-example">Máximos y mínimos: $f(x)=x^3-3x+2$</span><p>$f'=3x^2-3=3(x-1)(x+1)$ → críticos en $x=\pm1$</p><p>$f''(-1)=-6<0$ → <strong>máximo en $(-1,4)$</strong>; $f''(1)=6>0$ → <strong>mínimo en $(1,0)$</strong></p></div>
+    <div class="box box-formula"><strong>Recta tangente en $(x_0,f(x_0))$:</strong> $y-f(x_0)=f'(x_0)(x-x_0)$</div>
+  </div>
+</div>
+
+<div id="s10" class="section-card s10">
+  <div class="section-header"><div class="section-num">10</div><div><div class="section-title">Integrales</div><div class="section-sub">Indefinida, definida, sustitución, por partes, Teorema Fundamental</div></div></div>
+  <div class="section-body">
+    <div class="box box-theory"><span class="box-tag tag-theory">Integral indefinida</span><p>$$\int f(x)\,dx=F(x)+C \quad\text{donde }F'(x)=f(x)$$</p></div>
+    <div class="box box-theory"><span class="box-tag tag-theory">Tabla de integrales</span><table><tr><th>$f(x)$</th><th>$\int f(x)\,dx$</th></tr><tr><td>$x^n\;(n\neq-1)$</td><td>$x^{n+1}/(n+1)+C$</td></tr><tr><td>$1/x$</td><td>$\ln|x|+C$</td></tr><tr><td>$e^x$</td><td>$e^x+C$</td></tr><tr><td>$a^x$</td><td>$a^x/\ln a+C$</td></tr><tr><td>$\sin x$</td><td>$-\cos x+C$</td></tr><tr><td>$\cos x$</td><td>$\sin x+C$</td></tr></table></div>
+    <h2>Sustitución</h2>
+    <div class="box box-step"><span class="box-tag tag-step">Paso a paso</span><ol class="steps"><li>Identificar $u=g(x)$</li><li>Calcular $du=g'(x)dx$</li><li>Sustituir todo en términos de $u$</li><li>Integrar en $u$</li><li>Volver a la variable original</li></ol></div>
+    <div class="box box-example"><span class="box-tag tag-example">Ejemplo</span><p>$\int 2x(x^2+1)^3dx$: $u=x^2+1$, $du=2xdx$</p>$$=\int u^3\,du=\frac{u^4}{4}+C=\frac{(x^2+1)^4}{4}+C$$</div>
+    <h2>Integración por partes</h2>
+    <div class="box box-formula">$$\int u\,dv=uv-\int v\,du$$<p style="font-size:0.85rem;margin-top:0.4rem;color:var(--muted)">LIATE: Logaritmo → Inversa trig. → Algebraica → Trigonométrica → Exponencial</p></div>
+    <div class="box box-example"><span class="box-tag tag-example">Ejemplo</span><p>$\int xe^x dx$: $u=x$, $dv=e^xdx$</p>$$=xe^x-\int e^x dx=xe^x-e^x+C=e^x(x-1)+C$$</div>
+    <hr class="sep">
+    <h2>Integral definida</h2>
+    <div class="box box-formula"><strong>Teorema Fundamental del Cálculo:</strong>$$\int_a^b f(x)\,dx=F(b)-F(a)=\Big[F(x)\Big]_a^b$$</div>
+    <div class="box box-theory"><span class="box-tag tag-theory">Propiedades</span><div class="prop-grid"><div>$\int_a^a f=0$</div><div>$\int_a^b f=-\int_b^a f$</div><div>$\int_a^b f=\int_a^c f+\int_c^b f$</div><div>$f\geq0\Rightarrow\int_a^b f\geq0$</div></div></div>
+    <div class="box box-example"><span class="box-tag tag-example">Ejemplo 1</span>$$\int_1^3(x^2+2x)dx=\left[\frac{x^3}{3}+x^2\right]_1^3=(9+9)-\left(\frac{1}{3}+1\right)=18-\frac{4}{3}=\frac{50}{3}$$</div>
+    <div class="box box-example"><span class="box-tag tag-example">Ejemplo 2 — Área entre curvas</span><p>Área entre $y=x$ e $y=x^2$ en $[0,1]$:</p>$$A=\int_0^1(x-x^2)dx=\left[\frac{x^2}{2}-\frac{x^3}{3}\right]_0^1=\frac{1}{2}-\frac{1}{3}=\frac{1}{6}$$</div>
+    <div class="box box-problem"><span class="box-tag tag-problem">Problema — Área</span><p>Área bajo $y=4-x^2$ y el eje $x$: raíces $x=\pm2$</p>$$A=\int_{-2}^2(4-x^2)dx=\left[4x-\frac{x^3}{3}\right]_{-2}^2=\frac{32}{3}\approx10{,}67$$</div>
+  </div>
+</div>
+
+<div style="text-align:center;padding:2rem 0 1rem;color:var(--muted);font-size:0.8rem;">
+  <p>📐 Guía de examen · Matemática completa · Todos los temas</p>
+</div>
+</main>
+</div>
+</body>
+</html>
